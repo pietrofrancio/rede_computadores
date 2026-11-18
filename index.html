@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redes Locais e Industriais</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+  <!--
+    COMO FUNCIONA O POP-UP (sem JavaScript, só HTML e CSS):
+    1) Na página, a palavra é um link:  <a class="termo" href="#pop-ethernet">Ethernet</a>
+    2) No final do arquivo existe uma caixa com id="pop-ethernet".
+    3) Ao clicar, o endereço da página passa a terminar em #pop-ethernet.
+    4) No CSS, a regra ".popup:target" mostra a caixa que tem esse id.
+    5) O botão "Fechar" aponta para "#fechar", um id que não existe, e a caixa some.
+    Para criar um pop-up novo: copie um bloco da área "POP-UPS" e troque o id e o texto.
+  -->
+
+  <header class="cabecalho">
+    <h1>Arquitetura, Cabeamento e Protocolos de Redes Locais e Industriais</h1>
+    <p>Trabalho prático: guia para organizar a pesquisa e o relatório. Clique nas palavras sublinhadas para ver o que significam.</p>
+
+    <nav class="menu">
+      <a href="#objetivo">Objetivo</a>
+      <a href="#escopo">Tecnologias</a>
+      <a href="#roteiro">Roteiro do relatório</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="objetivo" class="secao">
+      <h2>1. Objetivo do trabalho</h2>
+      <p>
+        Aprender a <strong>investigar, comparar e documentar</strong> a estrutura física,
+        o enlace de dados e os aspectos elétricos de diferentes tecnologias de rede.
+      </p>
+      <p>
+        O estudo vai das redes locais de escritórios
+        (<a class="termo" href="#pop-ethernet">Ethernet</a>,
+        <a class="termo" href="#pop-wifi">Wi-Fi</a> e
+        <a class="termo" href="#pop-fibra">Fibra Óptica</a>)
+        até as redes e protocolos industriais usados no chão de fábrica e na Indústria 4.0.
+      </p>
+    </section>
+
+    <section id="escopo" class="secao">
+      <h2>2. Escopo de tecnologias</h2>
+      <p>Cada profissional analisa o Bloco A (redes corporativas) e o Bloco B (redes industriais).</p>
+
+      <div class="blocos">
+
+        <div class="cartao">
+          <h3>Bloco A: Redes corporativas e locais</h3>
+          <ul>
+            <li><a class="termo" href="#pop-ethernet">Ethernet</a> (padrão IEEE 802.3)</li>
+            <li><a class="termo" href="#pop-wifi">Wi-Fi</a> (padrões IEEE 802.11)</li>
+            <li><a class="termo" href="#pop-fibra">Fibra óptica</a> (multimodo e monomodo)</li>
+          </ul>
+        </div>
+
+        <div class="cartao">
+          <h3>Bloco B: Redes e protocolos industriais</h3>
+          <ul>
+            <li><a class="termo" href="#pop-profinet">Profinet</a>, <a class="termo" href="#pop-ethernetip">Ethernet/IP</a> e <a class="termo" href="#pop-modbusrtu">Modbus RTU</a></li>
+            <li><a class="termo" href="#pop-profibusdp">Profibus DP</a>, <a class="termo" href="#pop-profibuspa">Profibus PA</a> e <a class="termo" href="#pop-hart">HART</a> (protocolo e WirelessHART)</li>
+            <li><a class="termo" href="#pop-fieldbus">Foundation Fieldbus</a> (H1 e HSE), <a class="termo" href="#pop-asi">AS-i</a> e <a class="termo" href="#pop-iolink">IO-Link</a></li>
+            <li><a class="termo" href="#pop-devicenet">DeviceNet</a>, <a class="termo" href="#pop-ethercat">EtherCAT</a> e <a class="termo" href="#pop-modbustcp">Modbus TCP</a></li>
+            <li><a class="termo" href="#pop-canopen">CANopen</a>, <a class="termo" href="#pop-mqtt">MQTT</a> e <a class="termo" href="#pop-opcua">OPC UA</a></li>
+            <li><a class="termo" href="#pop-cclink">CC-Link</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="roteiro" class="secao">
+      <h2>3. Roteiro de pesquisa e estrutura do relatório</h2>
+      <p>
+        Para <strong>cada</strong> rede ou protocolo (dos dois blocos), o relatório precisa
+        ter as quatro seções abaixo.
+      </p>
+
+      <article class="topico">
+        <h3>3.1. Estrutura física e cabeamento</h3>
+        <ul>
+          <li><strong>Meio de transmissão:</strong> tipo de cabo (par trançado <a class="termo" href="#pop-utp">UTP/STP</a> e categorias, coaxial, par trançado blindado dedicado, fibra multimodo/monomodo ou rádio sem fio).</li>
+          <li><strong>Conectores padronizados:</strong> <a class="termo" href="#pop-rj45">RJ45</a>, <a class="termo" href="#pop-m12">M12</a> industrial, D-Sub 9 pinos, conectores ópticos LC/SC, bornes de rosca, conectores pré-moldados bicolores.</li>
+          <li><strong>Topologias suportadas:</strong> <a class="termo" href="#pop-topologias">barramento linear, estrela, anel, árvore ou malha (mesh)</a>.</li>
+        </ul>
+      </article>
+
+      <article class="topico">
+        <h3>3.2. Interface elétrica e transmissão de sinais</h3>
+        <ul>
+          <li><strong>Sinalização e níveis:</strong> <a class="termo" href="#pop-rs485">RS485</a> diferencial, laço de corrente <a class="termo" href="#pop-4a20">4-20 mA</a>, modulação Bell 202 FSK, codificação NRZ ou Manchester II, níveis de tensão Ethernet, pulsos de luz.</li>
+          <li><strong>Alimentação pelo barramento:</strong> a rede leva energia e dados no mesmo par de fios (AS-i, Profibus PA, Fieldbus H1, <a class="termo" href="#pop-poe">PoE</a>) ou precisa de alimentação separada?</li>
+          <li><strong>Isolação e proteção contra ruídos:</strong> blindagem (shield), aterramento, imunidade a interferência eletromagnética (<a class="termo" href="#pop-emi">EMI</a>) e técnicas para áreas classificadas (<a class="termo" href="#pop-fisco">segurança intrínseca / FISCO</a>).</li>
+        </ul>
+      </article>
+
+      <article class="topico">
+        <h3>3.3. Protocolo de enlace e acesso ao meio (MAC)</h3>
+        <ul>
+          <li><strong>Método de acesso ao meio:</strong> como os nós combinam quem transmite para evitar ou tratar colisões (<a class="termo" href="#pop-mestre">mestre-escravo</a>, <a class="termo" href="#pop-csmacd">CSMA/CD</a>).</li>
+          <li><strong>Estrutura do quadro ou mensagem:</strong> delimitadores de início e fim, endereço de origem e destino, dados úteis (payload) e checagem de erros (<a class="termo" href="#pop-crc">CRC</a> ou paridade).</li>
+        </ul>
+      </article>
+
+      <article class="topico">
+        <h3>3.4. Parâmetros operacionais e desempenho</h3>
+        <ul>
+          <li><strong>Taxa de transmissão:</strong> <a class="termo" href="#pop-baud">velocidades padrão</a> suportadas, de kbps a Gbps.</li>
+          <li><strong>Distância máxima:</strong> comprimento do cabo ou segmento sem repetidores ou acopladores.</li>
+          <li><strong>Determinismo e tempo de ciclo:</strong> a rede é <a class="termo" href="#pop-determinismo">determinística</a> (tempo de resposta garantido, tempo real estrito) ou não determinística? Justifique pela aplicação.</li>
+          <li><strong>Nível na <a class="termo" href="#pop-piramide">pirâmide da automação</a>:</strong> sensores e atuadores no chão de fábrica, controle e processos, ou supervisão e integração IIoT/nuvem.</li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Resumo do roteiro do trabalho prático de redes locais e industriais.</p>
+  </footer>
+
+  <!-- ================= POP-UPS ================= -->
+  <!-- Cada bloco abaixo é uma caixa escondida. O id precisa ser igual ao href do link. -->
+
+  <!-- REDES CORPORATIVAS -->
+  <div class="popup" id="pop-ethernet">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Ethernet</h3>
+      <p>Tecnologia de rede local com cabos, definida pelo padrão IEEE 802.3. É a rede dos computadores de escritórios e, em versões industriais, também das fábricas. As velocidades vão de 10 Mbps a mais de 100 Gbps.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-wifi">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Wi-Fi</h3>
+      <p>Rede local sem fio, definida pelos padrões IEEE 802.11. Usa ondas de rádio, em geral nas faixas de 2,4 GHz, 5 GHz e 6 GHz, no lugar de cabos.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-fibra">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Fibra óptica</h3>
+      <p>Cabo de vidro ou plástico muito fino que transmite dados como pulsos de luz. Não sofre interferência elétrica e alcança longas distâncias.</p>
+      <p><strong>Multimodo:</strong> vários feixes de luz ao mesmo tempo, para distâncias curtas (prédios e campus).<br>
+      <strong>Monomodo:</strong> um único feixe, para distâncias longas (quilômetros).</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <!-- REDES INDUSTRIAIS -->
+  <div class="popup" id="pop-profinet">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Profinet</h3>
+      <p>Rede industrial baseada em Ethernet, mantida pela organização PI e muito usada com equipamentos Siemens. Troca dados de controle em tempo real entre CLPs, sensores e atuadores.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-ethernetip">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Ethernet/IP</h3>
+      <p>Rede industrial baseada em Ethernet, mantida pela ODVA e comum em equipamentos Rockwell/Allen-Bradley. Aqui o "IP" quer dizer <em>Industrial Protocol</em> (protocolo industrial), não o endereço IP.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-modbusrtu">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Modbus RTU</h3>
+      <p>Protocolo simples e antigo (1979) em que um mestre pergunta e os escravos respondem. Trafega em cabos seriais, geralmente RS485. É muito usado em medidores e inversores.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-profibusdp">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Profibus DP</h3>
+      <p>Rede industrial rápida (DP = periferia descentralizada) que liga o CLP a sensores, atuadores e módulos remotos no chão de fábrica. Usa cabo RS485.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-profibuspa">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Profibus PA</h3>
+      <p>Versão do Profibus para indústrias de processo (química, petróleo). Leva energia e dados no mesmo par de fios e pode ser usada em áreas com risco de explosão.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-hart">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>HART e WirelessHART</h3>
+      <p><strong>HART:</strong> coloca dados digitais sobre o sinal analógico 4-20 mA, no mesmo cabo, para configurar e diagnosticar instrumentos.</p>
+      <p><strong>WirelessHART:</strong> versão sem fio, em que os dispositivos formam uma malha (mesh) e repassam mensagens uns aos outros.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-fieldbus">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Foundation Fieldbus</h3>
+      <p>Rede digital para instrumentos de processo.</p>
+      <p><strong>H1:</strong> lenta (31,25 kbps), liga os instrumentos no campo e leva energia e dados no mesmo par de fios.<br>
+      <strong>HSE:</strong> versão em Ethernet de alta velocidade (100 Mbps), que liga as redes H1 ao sistema de controle.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-asi">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>AS-i (Actuator Sensor Interface)</h3>
+      <p>Rede para sensores e atuadores simples, como botões e sensores de presença. Usa um cabo de 2 fios, normalmente amarelo, que leva dados e energia, e é muito fácil de instalar.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-iolink">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>IO-Link</h3>
+      <p>Comunicação ponto a ponto entre um sensor ou atuador e um módulo mestre, por cabo com conector M12 de até 20 metros. Permite configurar e diagnosticar o sensor à distância.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-devicenet">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>DeviceNet</h3>
+      <p>Rede industrial baseada na tecnologia CAN, mantida pela ODVA. Liga sensores, atuadores e inversores a um controlador, com velocidades de 125, 250 e 500 kbps.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-ethercat">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>EtherCAT</h3>
+      <p>Ethernet industrial muito rápida. A mensagem passa por todos os dispositivos em sequência e cada um lê e escreve seus dados enquanto ela passa. Por isso o tempo de ciclo é de microssegundos, ideal para robôs e máquinas de precisão.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-modbustcp">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Modbus TCP</h3>
+      <p>O mesmo protocolo Modbus, mas enviado por uma rede Ethernet com TCP/IP (porta 502). Mantém a simplicidade do Modbus e usa a infraestrutura de rede comum.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-canopen">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>CANopen</h3>
+      <p>Protocolo construído sobre a rede CAN (a mesma dos automóveis). Define como os dispositivos se identificam e trocam dados. É muito usado em máquinas, elevadores e veículos.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-mqtt">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>MQTT</h3>
+      <p>Protocolo leve de publicação e assinatura. Um dispositivo publica dados num tópico e quem assinou o tópico os recebe, por meio de um servidor chamado broker. É muito usado na IIoT e para enviar dados à nuvem.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-opcua">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>OPC UA</h3>
+      <p>Padrão que permite equipamentos e softwares de fabricantes diferentes trocarem dados de forma segura. Descreve o significado dos dados, não só os valores, e é muito usado na Indústria 4.0.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-cclink">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>CC-Link</h3>
+      <p>Rede industrial criada pela Mitsubishi Electric e muito usada na Ásia. Existe também a versão CC-Link IE, baseada em Ethernet.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <!-- CONCEITOS DO ROTEIRO -->
+  <div class="popup" id="pop-utp">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>UTP e STP</h3>
+      <p>Cabos de pares de fios trançados. <strong>UTP</strong> não tem blindagem. <strong>STP</strong> tem uma capa metálica que protege contra ruídos. A categoria (Cat5e, Cat6...) indica a velocidade e a qualidade do cabo.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-rj45">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>RJ45</h3>
+      <p>Conector de 8 pinos, o mesmo do cabo de rede comum que liga o computador ao roteador.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-m12">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>M12</h3>
+      <p>Conector industrial redondo, de rosca, resistente a poeira, água e vibração. Existem vários "códigos" (A, D, X...) com formatos diferentes para cada tipo de rede.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-topologias">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Topologias</h3>
+      <p>É o desenho da rede, a forma como os dispositivos são ligados.</p>
+      <ul>
+        <li><strong>Barramento:</strong> todos num único cabo.</li>
+        <li><strong>Estrela:</strong> todos ligados a um ponto central (switch).</li>
+        <li><strong>Anel:</strong> ligados em círculo.</li>
+        <li><strong>Árvore:</strong> estrelas ligadas entre si.</li>
+        <li><strong>Malha (mesh):</strong> vários caminhos entre os dispositivos.</li>
+      </ul>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-rs485">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>RS485</h3>
+      <p>Padrão elétrico em que o sinal viaja por dois fios e o receptor lê a diferença de tensão entre eles. Isso reduz muito os ruídos e permite cabos longos, de até cerca de 1.200 metros.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-4a20">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Laço de corrente 4-20 mA</h3>
+      <p>Sinal analógico em que a corrente indica o valor medido: 4 mA é o mínimo e 20 mA é o máximo. Se a corrente cai a 0 mA, sabe-se que o fio rompeu.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-poe">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>PoE (Power over Ethernet)</h3>
+      <p>Recurso que envia energia elétrica pelo mesmo cabo de rede que leva os dados. É usado, por exemplo, em câmeras IP e pontos de acesso Wi-Fi.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-emi">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>EMI (interferência eletromagnética)</h3>
+      <p>Ruído elétrico gerado por motores, inversores e cabos de potência, que pode corromper os dados da rede. Para reduzir, usa-se cabo blindado, aterramento correto e distância dos cabos de força.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-fisco">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Segurança intrínseca e FISCO</h3>
+      <p>Em áreas com gases ou poeiras explosivas, a energia do cabo é limitada para que nenhuma faísca cause explosão. O modelo FISCO define as regras para fazer isso em redes Fieldbus e Profibus PA.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-mestre">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Mestre-escravo</h3>
+      <p>Um dispositivo (o mestre) controla a rede: ele pergunta e o escravo só responde quando é chamado. Assim não há colisões.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-csmacd">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>CSMA/CD</h3>
+      <p>Método da Ethernet em cabo compartilhado: o dispositivo "escuta" o cabo, transmite se estiver livre e, se detectar uma colisão, espera um tempo aleatório e tenta de novo.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-crc">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>CRC (verificação de redundância cíclica)</h3>
+      <p>Um número calculado a partir dos dados e enviado junto com a mensagem. O receptor refaz a conta e, se o resultado for diferente, sabe que houve erro. A <strong>paridade</strong> é uma checagem mais simples, que só confere se a quantidade de bits 1 é par ou ímpar.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-baud">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Taxa de transmissão (baud rate)</h3>
+      <p>É a velocidade da rede: quantos símbolos ou bits trafegam por segundo. Vai de kbps (milhares de bits por segundo) a Gbps (bilhões).</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-determinismo">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Determinismo</h3>
+      <p>Uma rede é determinística quando o tempo máximo para a mensagem chegar é garantido. Isso é essencial para controlar máquinas em tempo real. Numa rede não determinística, como o Wi-Fi comum, o tempo pode variar.</p>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+  <div class="popup" id="pop-piramide">
+    <a class="fundo" href="#fechar"></a>
+    <div class="caixa">
+      <h3>Pirâmide da automação</h3>
+      <p>Organiza os níveis de uma fábrica, de baixo para cima:</p>
+      <ol>
+        <li>Sensores e atuadores (chão de fábrica)</li>
+        <li>Controle (CLPs)</li>
+        <li>Supervisão (telas e sistemas SCADA)</li>
+        <li>Gestão e integração (sistemas da empresa, nuvem)</li>
+      </ol>
+      <a class="botao-fechar" href="#fechar">Fechar</a>
+    </div>
+  </div>
+
+</body>
+</html>
