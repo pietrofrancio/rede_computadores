@@ -282,21 +282,28 @@ tr:nth-child(even) td {
 
 /* ===== POP-UP ===== */
 /* Por padrão, o pop-up fica escondido */
+/* ===== POP-UP ===== */
+/* Por padrão, o pop-up fica invisível (mas continua existindo, por isso pode animar) */
 .popup {
-  display: none;
-  position: fixed;          /* fica parado na tela, mesmo com rolagem */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  align-items: center;      /* centraliza a caixa na vertical */
-  justify-content: center;  /* centraliza a caixa na horizontal */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 10;
+
+  opacity: 0;                 /* transparente */
+  visibility: hidden;         /* não pode ser clicado quando escondido */
+  transition: opacity 0.3s, visibility 0.3s;   /* anima a entrada e a saída */
 }
 
-/* ":target" = o pop-up cujo id está no endereço da página. Aí ele aparece */
+/* Quando o pop-up é o alvo do endereço, ele aparece */
 .popup:target {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Fundo escuro. Clicar nele também fecha o pop-up */
@@ -307,6 +314,28 @@ tr:nth-child(even) td {
   width: 100%;
   height: 100%;
   background-color: rgba(15, 42, 67, 0.75);
+}
+
+/* A caixa branca: começa um pouco menor e mais baixa */
+.caixa {
+  position: relative;
+  background-color: var(--cor-cartao);
+  width: 90%;
+  max-width: 500px;
+  max-height: 85%;
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 12px;
+  border-top: 6px solid var(--cor-destaque);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.3s;
+}
+
+/* Quando o pop-up abre, a caixa sobe e volta ao tamanho normal */
+.popup:target .caixa {
+  transform: translateY(0) scale(1);
 }
 
 /* A caixa branca com o texto */
