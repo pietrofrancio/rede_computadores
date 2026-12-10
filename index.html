@@ -29,14 +29,28 @@
   </header>
 
   <nav class="menu">
+    <a href="#video">Vídeo</a>
     <a href="#objetivo">Objetivo</a>
     <a href="#escopo">Tecnologias</a>
     <a href="#roteiro">Roteiro do relatório</a>
     <a href="#modbus">Modbus RTU</a>
+    <a href="#binario">Conversão binária</a>
   </nav>
-
   <main>
 
+
+    <section id="video" class="secao">
+      <h2>Vídeo do trabalho</h2>
+
+      <div class="video-caixa">
+        <!-- OPÇÃO A: vídeo do YouTube. Troque CODIGO_DO_VIDEO pelo código que aparece no link -->
+        <iframe width="560" height="315" src="https://youtu.be/dLyrHlmL7kQ" title="YouTube video player"
+          frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+
+
+      </div>
+    </section>
     <section id="objetivo" class="secao">
       <h2>1. Objetivo do trabalho</h2>
       <p>
@@ -147,6 +161,87 @@
         </ul>
       </article>
     </section>
+
+    <section id="binario" class="secao">
+  <h2>5. Conversão para binário</h2>
+  <p>
+    O <a class="termo" href="#pop-binario">sistema binário</a> usa só 0 e 1. É a base de tudo
+    que trafega na rede: cada byte do quadro <a class="termo" href="#pop-modbusrtu">Modbus RTU</a>
+    são 8 bits.
+  </p>
+
+  <article class="topico">
+    <h3>5.1. Decimal para binário (divisões por 2)</h3>
+    <ol>
+      <li>Divida o número por 2 e anote o resto (0 ou 1).</li>
+      <li>Divida o resultado de novo por 2 e anote o resto.</li>
+      <li>Repita até o resultado chegar a 0.</li>
+      <li>Leia os restos <strong>de baixo para cima</strong>.</li>
+    </ol>
+
+    <div class="rolagem">
+      <table class="quadro">
+        <caption>Exemplo: 10 em binário</caption>
+        <tr><th>Divisão</th><th>Resultado</th><th>Resto</th></tr>
+        <tr><td>10 ÷ 2</td><td>5</td><td>0</td></tr>
+        <tr><td>5 ÷ 2</td><td>2</td><td>1</td></tr>
+        <tr><td>2 ÷ 2</td><td>1</td><td>0</td></tr>
+        <tr><td>1 ÷ 2</td><td>0</td><td>1</td></tr>
+      </table>
+    </div>
+    <p class="dica">Lendo de baixo para cima: 1010. Com 8 bits: <code>0000 1010</code>.</p>
+  </article>
+
+  <article class="topico">
+    <h3>5.2. Binário para decimal (pesos)</h3>
+    <p>Cada posição vale uma potência de 2. Some os pesos onde há bit 1.</p>
+
+    <div class="rolagem">
+      <table class="quadro">
+        <tr><th>Peso</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+        <tr><td>Bit</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+      </table>
+    </div>
+    <p class="dica">8 + 2 = 10.</p>
+  </article>
+
+  <article class="topico">
+    <h3>5.3. Hexadecimal e binário</h3>
+    <p>
+      Nos quadros Modbus os bytes aparecem em <a class="termo" href="#pop-hexa">hexadecimal</a>.
+      Cada dígito hexa vale 4 bits.
+    </p>
+
+    <div class="rolagem">
+      <table class="quadro">
+        <tr><th>Hexa</th><th>Binário</th><th>Hexa</th><th>Binário</th></tr>
+        <tr><td>0</td><td>0000</td><td>8</td><td>1000</td></tr>
+        <tr><td>1</td><td>0001</td><td>9</td><td>1001</td></tr>
+        <tr><td>2</td><td>0010</td><td>A</td><td>1010</td></tr>
+        <tr><td>3</td><td>0011</td><td>B</td><td>1011</td></tr>
+        <tr><td>4</td><td>0100</td><td>C</td><td>1100</td></tr>
+        <tr><td>5</td><td>0101</td><td>D</td><td>1101</td></tr>
+        <tr><td>6</td><td>0110</td><td>E</td><td>1110</td></tr>
+        <tr><td>7</td><td>0111</td><td>F</td><td>1111</td></tr>
+      </table>
+    </div>
+  </article>
+
+  <article class="topico">
+    <h3>5.4. Exemplo com o quadro Modbus</h3>
+    <p>Bytes da requisição do estudo de caso (item 4.7):</p>
+
+    <div class="rolagem">
+      <table class="quadro">
+        <tr><th>Campo</th><th>Hexa</th><th>Binário</th></tr>
+        <tr><td>Escravo</td><td>01</td><td>0000 0001</td></tr>
+        <tr><td>Função</td><td>03</td><td>0000 0011</td></tr>
+        <tr><td>Endereço inicial</td><td>00 00</td><td>0000 0000 0000 0000</td></tr>
+        <tr><td>Quantidade</td><td>00 02</td><td>0000 0000 0000 0010</td></tr>
+      </table>
+    </div>
+  </article>
+</section>
 
     <!-- ================= TRABALHO MODBUS RTU ================= -->
     <section id="modbus" class="secao">
@@ -420,7 +515,21 @@
 
   <!-- ================= POP-UPS ================= -->
   <!-- Cada bloco abaixo é uma caixa escondida. O id precisa ser igual ao href do link. -->
+  <div class="popup" id="pop-binario"><a class="fundo" href="#fechar"></a>
+  <div class="caixa">
+    <h3>Sistema binário</h3>
+    <p>Sistema numérico com apenas dois símbolos, 0 e 1. Cada símbolo é um <strong>bit</strong>, e 8 bits formam um <strong>byte</strong>. Os computadores e as redes usam binário porque ele combina com dois estados elétricos: ligado e desligado.</p>
+    <a class="botao-fechar" href="#fechar">Fechar</a>
+  </div>
+</div>
 
+<div class="popup" id="pop-hexa"><a class="fundo" href="#fechar"></a>
+  <div class="caixa">
+    <h3>Hexadecimal</h3>
+    <p>Sistema com 16 símbolos: 0 a 9 e A a F (A = 10, B = 11... F = 15). Um byte cabe em dois dígitos hexa (de 00 a FF), por isso é a forma mais curta de escrever bytes.</p>
+    <a class="botao-fechar" href="#fechar">Fechar</a>
+  </div>
+</div>
   <!-- REDES CORPORATIVAS -->
   <div class="popup" id="pop-ethernet"><a class="fundo" href="#fechar"></a>
     <div class="caixa">
@@ -866,7 +975,8 @@
       <h3>Endianness e word swap</h3>
       <p>Um valor de 32 bits usa dois registradores de 16 bits. <strong>Endianness</strong> é a ordem dos bytes.
         <strong>Word swap</strong> é a troca da ordem dos dois registradores. Cada fabricante escolhe a sua ordem, então
-        é preciso conferir no manual.</p><a class="botao-fechar" href="#fechar">Fechar</a>
+        é preciso conferir no manual.
+      </p><a class="botao-fechar" href="#fechar">Fechar</a>
     </div>
   </div>
 

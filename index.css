@@ -371,3 +371,30 @@ tr:nth-child(even) td {
   background-color: var(--cor-destaque);
   color: var(--cor-texto);
 }
+
+/* ===== VÍDEO ===== */
+.video-caixa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;          /* mantém a proporção de vídeo */
+  background-color: #000000;
+  border-radius: 12px;
+  border-top: 6px solid var(--cor-destaque);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.video-caixa iframe,
+.video-caixa video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Listas numeradas dentro dos tópicos */
+.topico ol {
+  padding-left: 24px;
+}
